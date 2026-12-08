@@ -30,4 +30,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findTop5ByOrderByDateJoinedDesc();
     @EntityGraph(attributePaths = {"role"})
     Optional<User> findWithRoleByEmail(String email);
+
+    @EntityGraph(attributePaths = {"role"})
+    List<User> findAllByOrderByDateJoinedDesc();
 }
